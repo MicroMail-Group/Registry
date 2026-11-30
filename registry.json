@@ -1,22 +1,22 @@
 {
   "$schema": "https://raw.githubusercontent.com/grimmdev/micromail-registry/main/schema.json",
   "version": "1.0.0",
-  "updated_at": "2026-11-18T02:07:32Z",
+  "updated_at": "2026-11-30T01:46:44Z",
   "addons": [
     {
       "id": "official.ai-composer",
-      "name": "Smart Email Composer (Local Transformers & WASM)",
-      "version": "1.0.9",
+      "name": "Smart Email Composer (Free Public AI & WASM)",
+      "version": "1.1.0",
       "runtime": "frontend",
-      "description": "Compose and polish emails using client-side Transformers.js neural models and lightweight WASM running 100% in your browser.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.0.9/ai-composer-wasm.zip",
-      "sha256": "79844a5b856216523758db401e00de27995df68b689641b0c254d5548c1c75e2",
+      "description": "Compose and polish emails using free public AI models (PowerBrain gpt-5, OpenCode deepseek-v4-flash-free, FX zai/glm-5.2, aitopia gpt-4o-mini) with instant local WASM fallback.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/ai-composer-wasm.zip",
+      "sha256": "a64d953148158e0cad52a815a2b12e37adabc6a2f371dd47aaca726f1f5eb358",
       "manifest": {
         "id": "official.ai-composer",
-        "name": "Smart Email Composer (Local Transformers & WASM)",
-        "version": "1.0.9",
+        "name": "Smart Email Composer (Free Public AI & WASM)",
+        "version": "1.1.0",
         "runtime": "frontend",
-        "description": "Compose and polish emails using client-side Transformers.js neural models and lightweight WASM running 100% in your browser.",
+        "description": "Compose and polish emails using free public AI models (PowerBrain gpt-5, OpenCode deepseek-v4-flash-free, FX zai/glm-5.2, aitopia gpt-4o-mini) with instant local WASM fallback.",
         "permissions": [
           "ui:compose_actions",
           "compose:insert_text"
@@ -30,24 +30,17 @@
         },
         "config_schema": [
           {
-            "key": "model",
+            "key": "provider",
             "type": "select",
             "options": [
-              "Qwen 2.5 (0.5B - Recommended, Smarter)",
-              "SmolLM2 (135M - Ultra Lightweight)"
+              "PowerBrain (gpt-5 - Default, Free)",
+              "OpenCode (deepseek-v4-flash-free - Free)",
+              "FX (zai/glm-5.2 - Free)",
+              "aitopia (gpt-4o-mini - Free)",
+              "Fast Local WASM (Offline)"
             ],
-            "default": "Qwen 2.5 (0.5B - Recommended, Smarter)",
-            "label": "Neural Model"
-          },
-          {
-            "key": "engine",
-            "type": "select",
-            "options": [
-              "Transformers.js (Neural SLM)",
-              "Fast Local WASM"
-            ],
-            "default": "Transformers.js (Neural SLM)",
-            "label": "Inference Engine"
+            "default": "PowerBrain (gpt-5 - Default, Free)",
+            "label": "Default AI Provider / Model"
           },
           {
             "key": "default_tone",
@@ -80,15 +73,15 @@
     {
       "id": "official.antivirus",
       "name": "WASM Anti-Virus & Threat Scanner",
-      "version": "1.0.9",
+      "version": "1.1.0",
       "runtime": "backend",
       "description": "Scans attachments and email contents for malware signatures, dangerous executable payloads, and EICAR threats.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.0.9/antivirus-wasm.zip",
-      "sha256": "0622bd13f6ba5a350418e13f17fa85468315d639b1b91188822248a31f7f7afe",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/antivirus-wasm.zip",
+      "sha256": "7d51081cbf3f0e0734d95e35b5969f612e3c34710b32b226aa19d44c97d63207",
       "manifest": {
         "id": "official.antivirus",
         "name": "WASM Anti-Virus & Threat Scanner",
-        "version": "1.0.9",
+        "version": "1.1.0",
         "runtime": "backend",
         "description": "Scans attachments and email contents for malware signatures, dangerous executable payloads, and EICAR threats.",
         "permissions": [
@@ -125,15 +118,15 @@
     {
       "id": "official.spam-filter",
       "name": "Heuristic & DNSBL Spam Filter",
-      "version": "1.0.9",
+      "version": "1.1.0",
       "runtime": "backend",
       "description": "Scores inbound emails in-container via WebAssembly before inbox delivery.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.0.9/spam-bayes-wasm.zip",
-      "sha256": "74b0f4dedab3131a841f6517ff1b7a6f1796dcafe70457acfa3c0b43a9be3bc2",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/spam-bayes-wasm.zip",
+      "sha256": "a1202b797738426575c43ffd131e3736dfc9e80cd0b9a9dd94328a1ebf3dded3",
       "manifest": {
         "id": "official.spam-filter",
         "name": "Heuristic & DNSBL Spam Filter",
-        "version": "1.0.9",
+        "version": "1.1.0",
         "runtime": "backend",
         "description": "Scores inbound emails in-container via WebAssembly before inbox delivery.",
         "permissions": [
@@ -160,15 +153,15 @@
     {
       "id": "official.voice-search",
       "name": "Offline Voice Actions (WASM)",
-      "version": "1.0.9",
+      "version": "1.1.0",
       "runtime": "frontend",
       "description": "Voice search your inbox and dictate emails using speech recognition or embedded local WASM speech model.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.0.9/voice-search-wasm.zip",
-      "sha256": "bdcd932ef2f362d583f3c592029180375076b9fc587bc6ba9b0507a28486a215",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/voice-search-wasm.zip",
+      "sha256": "4d1c7eeb74ccea4cb90d13163a3e76275afc49b6024c29a3808856cd97ce9213",
       "manifest": {
         "id": "official.voice-search",
         "name": "Offline Voice Actions (WASM)",
-        "version": "1.0.9",
+        "version": "1.1.0",
         "runtime": "frontend",
         "description": "Voice search your inbox and dictate emails using speech recognition or embedded local WASM speech model.",
         "permissions": [
