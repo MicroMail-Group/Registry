@@ -1,22 +1,22 @@
 {
   "$schema": "https://raw.githubusercontent.com/grimmdev/micromail-registry/main/schema.json",
   "version": "1.0.0",
-  "updated_at": "2026-11-30T01:46:44Z",
+  "updated_at": "2026-12-04T21:09:19Z",
   "addons": [
     {
       "id": "official.ai-composer",
       "name": "Smart Email Composer (Free Public AI & WASM)",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtime": "frontend",
-      "description": "Compose and polish emails using free public AI models (PowerBrain gpt-5, OpenCode deepseek-v4-flash-free, FX zai/glm-5.2, aitopia gpt-4o-mini) with instant local WASM fallback.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/ai-composer-wasm.zip",
-      "sha256": "a64d953148158e0cad52a815a2b12e37adabc6a2f371dd47aaca726f1f5eb358",
+      "description": "Compose, polish grammar, and translate emails using free public AI models (PowerBrain gpt-5, OpenCode deepseek-v4-flash-free, FX zai/glm-5.2, aitopia gpt-4o-mini) with instant local WASM fallback.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/ai-composer-wasm.zip",
+      "sha256": "9bbc7e86e4c822c5e82e788e72ce40bd62514c8b402528ff7912886bb8b89124",
       "manifest": {
         "id": "official.ai-composer",
         "name": "Smart Email Composer (Free Public AI & WASM)",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "runtime": "frontend",
-        "description": "Compose and polish emails using free public AI models (PowerBrain gpt-5, OpenCode deepseek-v4-flash-free, FX zai/glm-5.2, aitopia gpt-4o-mini) with instant local WASM fallback.",
+        "description": "Compose, polish grammar, and translate emails using free public AI models (PowerBrain gpt-5, OpenCode deepseek-v4-flash-free, FX zai/glm-5.2, aitopia gpt-4o-mini) with instant local WASM fallback.",
         "permissions": [
           "ui:compose_actions",
           "compose:insert_text"
@@ -72,18 +72,18 @@
     },
     {
       "id": "official.antivirus",
-      "name": "WASM Anti-Virus & Threat Scanner",
-      "version": "1.1.0",
+      "name": "WASM Anti-Virus & Attachment Policy Gatekeeper",
+      "version": "1.1.1",
       "runtime": "backend",
-      "description": "Scans attachments and email contents for malware signatures, dangerous executable payloads, and EICAR threats.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/antivirus-wasm.zip",
-      "sha256": "7d51081cbf3f0e0734d95e35b5969f612e3c34710b32b226aa19d44c97d63207",
+      "description": "Scans attachments against the community MalwareBazaar SHA-256 database, enforces attachment size/extension policies, and blocks EICAR and double-extension payloads.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/antivirus-wasm.zip",
+      "sha256": "edaa6d02362f0d8428b2fd5edaeb36f54d7bd2700d15cfe5afbaef33d017773d",
       "manifest": {
         "id": "official.antivirus",
-        "name": "WASM Anti-Virus & Threat Scanner",
-        "version": "1.1.0",
+        "name": "WASM Anti-Virus & Attachment Policy Gatekeeper",
+        "version": "1.1.1",
         "runtime": "backend",
-        "description": "Scans attachments and email contents for malware signatures, dangerous executable payloads, and EICAR threats.",
+        "description": "Scans attachments against the community MalwareBazaar SHA-256 database, enforces attachment size/extension policies, and blocks EICAR and double-extension payloads.",
         "permissions": [
           "hook:on_inbound_pre_store",
           "fs:read_attachment"
@@ -100,7 +100,25 @@
             "key": "block_executables",
             "type": "boolean",
             "default": true,
-            "label": "Block Executable Attachments (.exe, .bat, .scr, .vbs)"
+            "label": "Block Executable & Script Attachments (.exe, .bat, .scr, .vbs, .ps1)"
+          },
+          {
+            "key": "block_macros",
+            "type": "boolean",
+            "default": true,
+            "label": "Block Macro-Enabled Office Documents (.docm, .xlsm, .pptm)"
+          },
+          {
+            "key": "max_attachment_mb",
+            "type": "number",
+            "default": 25,
+            "label": "Max Allowed Single Attachment Size (MB, 0 = unlimited)"
+          },
+          {
+            "key": "custom_blocked_extensions",
+            "type": "text",
+            "default": "",
+            "label": "Extra Blocked Extensions (comma-separated, e.g. .zip,.rar)"
           },
           {
             "key": "action_on_threat",
@@ -110,7 +128,7 @@
               "spam"
             ],
             "default": "reject",
-            "label": "Action on Threat Detected"
+            "label": "Action on Threat / Policy Violation"
           }
         ]
       }
@@ -118,15 +136,15 @@
     {
       "id": "official.spam-filter",
       "name": "Heuristic & DNSBL Spam Filter",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtime": "backend",
       "description": "Scores inbound emails in-container via WebAssembly before inbox delivery.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/spam-bayes-wasm.zip",
-      "sha256": "a1202b797738426575c43ffd131e3736dfc9e80cd0b9a9dd94328a1ebf3dded3",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/spam-bayes-wasm.zip",
+      "sha256": "e8592a84de88b07f07c09cb42f2bbd3e42b8fe6ce8b4aa9f1f5ece66160ed59b",
       "manifest": {
         "id": "official.spam-filter",
         "name": "Heuristic & DNSBL Spam Filter",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "runtime": "backend",
         "description": "Scores inbound emails in-container via WebAssembly before inbox delivery.",
         "permissions": [
@@ -153,15 +171,15 @@
     {
       "id": "official.voice-search",
       "name": "Offline Voice Actions (WASM)",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "runtime": "frontend",
       "description": "Voice search your inbox and dictate emails using speech recognition or embedded local WASM speech model.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.0/voice-search-wasm.zip",
-      "sha256": "4d1c7eeb74ccea4cb90d13163a3e76275afc49b6024c29a3808856cd97ce9213",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/voice-search-wasm.zip",
+      "sha256": "e442512c2765b0f418c66e9abe67411421b53f574f20d5d9111258471bde0873",
       "manifest": {
         "id": "official.voice-search",
         "name": "Offline Voice Actions (WASM)",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "runtime": "frontend",
         "description": "Voice search your inbox and dictate emails using speech recognition or embedded local WASM speech model.",
         "permissions": [
@@ -196,6 +214,137 @@
             "type": "boolean",
             "default": true,
             "label": "Submit search automatically"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official.ai-reader-assist",
+      "name": "AI Email Summarizer, Action Extractor & Translator",
+      "version": "1.1.1",
+      "runtime": "frontend",
+      "description": "Adds a compact AI Assist menu to summarize long emails, extract action items, and translate messages in one click without crowding desktop or mobile layouts.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/ai-reader-assist-wasm.zip",
+      "sha256": "aa01877c31421a4af542b09cbe575711ca59ab51969472fca91ce8110dc2db15",
+      "manifest": {
+        "id": "official.ai-reader-assist",
+        "name": "AI Email Summarizer, Action Extractor & Translator",
+        "version": "1.1.1",
+        "runtime": "frontend",
+        "description": "Adds a compact AI Assist menu to summarize long emails, extract action items, and translate messages in one click without crowding desktop or mobile layouts.",
+        "permissions": [
+          "ui:message_header_action",
+          "ui:message_banner"
+        ],
+        "frontend": {
+          "entry": "ui/index.js",
+          "slots": [
+            "message_header_action"
+          ],
+          "requires_coop_coep": false
+        },
+        "config_schema": [
+          {
+            "key": "default_translate_lang",
+            "type": "select",
+            "options": [
+              "English",
+              "Spanish",
+              "French",
+              "German",
+              "Portuguese",
+              "Italian",
+              "Japanese",
+              "Chinese (Simplified)",
+              "Korean",
+              "Arabic"
+            ],
+            "default": "English",
+            "label": "Default Translation Language"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official.phishing-guard",
+      "name": "Phishing & Spoof Guard",
+      "version": "1.1.1",
+      "runtime": "backend",
+      "description": "Combines community threat feeds (OpenPhish, URLhaus, Phishing.Database) with local spoofing, punycode, link-mismatch, and dangerous-attachment heuristics.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/phishing-guard-wasm.zip",
+      "sha256": "b2d197694b2e4b1372fb617dcb03a0102efc2c20471c291293e183498b33c1a9",
+      "manifest": {
+        "id": "official.phishing-guard",
+        "name": "Phishing & Spoof Guard",
+        "version": "1.1.1",
+        "runtime": "backend",
+        "description": "Combines community threat feeds (OpenPhish, URLhaus, Phishing.Database) with local spoofing, punycode, link-mismatch, and dangerous-attachment heuristics.",
+        "permissions": [
+          "hook:on_inbound_pre_store"
+        ],
+        "backend": {
+          "wasm": "backend.wasm",
+          "hooks": [
+            "on_inbound_pre_store"
+          ],
+          "timeout_ms": 1500
+        },
+        "config_schema": [
+          {
+            "key": "quarantine_threshold",
+            "type": "number",
+            "default": 0.75,
+            "label": "Phishing Quarantine Threshold"
+          },
+          {
+            "key": "check_threat_intel",
+            "type": "boolean",
+            "default": true,
+            "label": "Use Community Threat Feeds (OpenPhish / URLhaus / Phishing.Database)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official.tracker-cleaner",
+      "name": "Tracker & UTM Link Cleaner",
+      "version": "1.1.1",
+      "runtime": "frontend",
+      "description": "Automatically blocks hidden 1x1 tracking pixels and strips UTM/click-tracking parameters from links in incoming emails with zero toolbar clutter.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/tracker-cleaner-wasm.zip",
+      "sha256": "c8d4d7cc194755538222045e0e6c2da7d810bc8febaa691f7fcc268820a339a6",
+      "manifest": {
+        "id": "official.tracker-cleaner",
+        "name": "Tracker & UTM Link Cleaner",
+        "version": "1.1.1",
+        "runtime": "frontend",
+        "description": "Automatically blocks hidden 1x1 tracking pixels and strips UTM/click-tracking parameters from links in incoming emails with zero toolbar clutter.",
+        "permissions": [
+          "ui:message_banner"
+        ],
+        "frontend": {
+          "entry": "ui/index.js",
+          "slots": [],
+          "requires_coop_coep": false
+        },
+        "config_schema": [
+          {
+            "key": "strip_pixels",
+            "type": "boolean",
+            "default": true,
+            "label": "Block Tracking Pixels (1x1 & Known Trackers)"
+          },
+          {
+            "key": "strip_utm_links",
+            "type": "boolean",
+            "default": true,
+            "label": "Strip UTM & Click-Tracking Parameters from Links"
+          },
+          {
+            "key": "show_banner",
+            "type": "boolean",
+            "default": true,
+            "label": "Show Privacy Summary Banner When Trackers Are Blocked"
           }
         ]
       }
