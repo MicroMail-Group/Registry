@@ -1,20 +1,20 @@
 {
   "$schema": "https://raw.githubusercontent.com/grimmdev/micromail-registry/main/schema.json",
   "version": "1.0.0",
-  "updated_at": "2026-12-05T06:52:25Z",
+  "updated_at": "2026-12-05T07:26:57Z",
   "addons": [
     {
       "id": "official.ai-composer",
       "name": "Smart Email Composer",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "runtime": "frontend",
       "description": "Draft new emails, polish your writing, and fix grammar right from the compose window.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/ai-composer-wasm.zip",
-      "sha256": "fff591edb2a4e19d4f833577620c3f215849b3585c5bc871f655125e2ea5d39f",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/ai-composer-wasm.zip",
+      "sha256": "f534791c77829217d0c17680039553f6f5a82b79cf161df91f9349387cc46346",
       "manifest": {
         "id": "official.ai-composer",
         "name": "Smart Email Composer",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "runtime": "frontend",
         "description": "Draft new emails, polish your writing, and fix grammar right from the compose window.",
         "permissions": [
@@ -71,17 +71,44 @@
       }
     },
     {
+      "id": "official.ai-reader-assist",
+      "name": "Email Summarizer",
+      "version": "1.1.3",
+      "runtime": "frontend",
+      "description": "Summarize long emails in seconds and turn important links like package tracking or verification into quick action buttons.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/ai-reader-assist-wasm.zip",
+      "sha256": "32aba1e31ce5af426087db893a8463f392c0d21632cadb91e3fdef72227665c1",
+      "manifest": {
+        "id": "official.ai-reader-assist",
+        "name": "Email Summarizer",
+        "version": "1.1.3",
+        "runtime": "frontend",
+        "description": "Summarize long emails in seconds and turn important links like package tracking or verification into quick action buttons.",
+        "permissions": [
+          "ui:message_header_action"
+        ],
+        "frontend": {
+          "entry": "ui/index.js",
+          "slots": [
+            "message_header_action"
+          ],
+          "requires_coop_coep": false
+        },
+        "config_schema": []
+      }
+    },
+    {
       "id": "official.antivirus",
       "name": "Antivirus & Attachment Guard",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "runtime": "backend",
       "description": "Scans incoming attachments against community malware hashes and blocks risky file types or oversized files.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/antivirus-wasm.zip",
-      "sha256": "eb82c397e8205486534786847f4399aae818665d75a0e743eb982fe012d29020",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/antivirus-wasm.zip",
+      "sha256": "a8ae61e2a4dd632cae44bbc576529239b4f4d97603498a96f393e4e7cee423ab",
       "manifest": {
         "id": "official.antivirus",
         "name": "Antivirus & Attachment Guard",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "runtime": "backend",
         "description": "Scans incoming attachments against community malware hashes and blocks risky file types or oversized files.",
         "permissions": [
@@ -136,15 +163,15 @@
     {
       "id": "official.spam-filter",
       "name": "Spam & Phishing Filter",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "runtime": "backend",
       "description": "Filters spam, spoofed senders, and known phishing links before emails reach your inbox.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/spam-bayes-wasm.zip",
-      "sha256": "03947ab9b1feab5a03fb8684e86125aecd0ff9ef02f58d261bfa0a97d3166c1e",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/spam-bayes-wasm.zip",
+      "sha256": "9dba59a7320b79ba14d60faebbef30abcab13369699e320c0c21d1ac78ed312c",
       "manifest": {
         "id": "official.spam-filter",
         "name": "Spam & Phishing Filter",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "runtime": "backend",
         "description": "Filters spam, spoofed senders, and known phishing links before emails reach your inbox.",
         "permissions": [
@@ -187,134 +214,17 @@
       }
     },
     {
-      "id": "official.voice-search",
-      "name": "Voice Search & Dictation",
-      "version": "1.1.2",
-      "runtime": "frontend",
-      "description": "Search your inbox or dictate emails hands-free using your microphone.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/voice-search-wasm.zip",
-      "sha256": "2603147beb9586c081d038e6119468153e838b804e8167b7c7752b3c19b48ae8",
-      "manifest": {
-        "id": "official.voice-search",
-        "name": "Voice Search & Dictation",
-        "version": "1.1.2",
-        "runtime": "frontend",
-        "description": "Search your inbox or dictate emails hands-free using your microphone.",
-        "permissions": [
-          "ui:search_bar",
-          "ui:set_search_query",
-          "ui:compose_actions",
-          "compose:insert_text"
-        ],
-        "frontend": {
-          "entry": "ui/index.js",
-          "slots": [
-            "search_bar_action",
-            "compose_actions"
-          ],
-          "requires_coop_coep": false
-        },
-        "config_schema": [
-          {
-            "key": "language",
-            "type": "select",
-            "options": [
-              "en",
-              "es",
-              "fr",
-              "de"
-            ],
-            "default": "en",
-            "label": "Language"
-          },
-          {
-            "key": "auto_submit",
-            "type": "boolean",
-            "default": true,
-            "label": "Submit search automatically"
-          }
-        ]
-      }
-    },
-    {
-      "id": "official.ai-reader-assist",
-      "name": "Email Summarizer",
-      "version": "1.1.2",
-      "runtime": "frontend",
-      "description": "Summarize long emails in seconds and turn important links like package tracking or verification into quick action buttons.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/ai-reader-assist-wasm.zip",
-      "sha256": "3784e5777b886461496142ccb7e0c67b2df9ef49bfc1cd43afd57d97947398a6",
-      "manifest": {
-        "id": "official.ai-reader-assist",
-        "name": "Email Summarizer",
-        "version": "1.1.2",
-        "runtime": "frontend",
-        "description": "Summarize long emails in seconds and turn important links like package tracking or verification into quick action buttons.",
-        "permissions": [
-          "ui:message_header_action"
-        ],
-        "frontend": {
-          "entry": "ui/index.js",
-          "slots": [
-            "message_header_action"
-          ],
-          "requires_coop_coep": false
-        },
-        "config_schema": []
-      }
-    },
-    {
-      "id": "official.phishing-guard",
-      "name": "Phishing & Spoof Guard",
-      "version": "1.1.1",
-      "runtime": "backend",
-      "description": "Combines community threat feeds (OpenPhish, URLhaus, Phishing.Database) with local spoofing, punycode, link-mismatch, and dangerous-attachment heuristics.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.1/phishing-guard-wasm.zip",
-      "sha256": "b2d197694b2e4b1372fb617dcb03a0102efc2c20471c291293e183498b33c1a9",
-      "manifest": {
-        "id": "official.phishing-guard",
-        "name": "Phishing & Spoof Guard",
-        "version": "1.1.1",
-        "runtime": "backend",
-        "description": "Combines community threat feeds (OpenPhish, URLhaus, Phishing.Database) with local spoofing, punycode, link-mismatch, and dangerous-attachment heuristics.",
-        "permissions": [
-          "hook:on_inbound_pre_store"
-        ],
-        "backend": {
-          "wasm": "backend.wasm",
-          "hooks": [
-            "on_inbound_pre_store"
-          ],
-          "timeout_ms": 1500
-        },
-        "config_schema": [
-          {
-            "key": "quarantine_threshold",
-            "type": "number",
-            "default": 0.75,
-            "label": "Phishing Quarantine Threshold"
-          },
-          {
-            "key": "check_threat_intel",
-            "type": "boolean",
-            "default": true,
-            "label": "Use Community Threat Feeds (OpenPhish / URLhaus / Phishing.Database)"
-          }
-        ]
-      }
-    },
-    {
       "id": "official.tracker-cleaner",
       "name": "Tracker Blocker",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "runtime": "frontend",
       "description": "Blocks hidden tracking pixels and strips tracking parameters from links so senders can't track when or where you read.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/tracker-cleaner-wasm.zip",
-      "sha256": "c0140a5da38a8feb992865a4a506acbf5c9072e85ddb292f61c1bc041d84e373",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/tracker-cleaner-wasm.zip",
+      "sha256": "6e915a564ad5006ad1a136ef6b2797aac4975a4fe84aef9cfd4bb346593d9bcc",
       "manifest": {
         "id": "official.tracker-cleaner",
         "name": "Tracker Blocker",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "runtime": "frontend",
         "description": "Blocks hidden tracking pixels and strips tracking parameters from links so senders can't track when or where you read.",
         "permissions": [
@@ -350,15 +260,15 @@
     {
       "id": "official.translator",
       "name": "Email Translator",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "runtime": "frontend",
       "description": "Translate incoming emails right inside the message view or in a side-by-side modal, with one click to switch back to the original.",
-      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.2/translator-wasm.zip",
-      "sha256": "7bc1caabdb67023e5a6248b0b6426c303d3ae0abefec0e3a2e78480bba2ea271",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/translator-wasm.zip",
+      "sha256": "1b2cb0e0f9546b81415c8cf720994592d5e2f6b0e3790c90e7fd9fb6af45e1ef",
       "manifest": {
         "id": "official.translator",
         "name": "Email Translator",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "runtime": "frontend",
         "description": "Translate incoming emails right inside the message view or in a side-by-side modal, with one click to switch back to the original.",
         "permissions": [
@@ -400,6 +310,56 @@
             ],
             "default": "Inline",
             "label": "Translation Display Mode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "official.voice-search",
+      "name": "Voice Search & Dictation",
+      "version": "1.1.3",
+      "runtime": "frontend",
+      "description": "Search your inbox or dictate emails hands-free using your microphone.",
+      "download_url": "https://github.com/MicroMail-Group/Addons/releases/download/v1.1.3/voice-search-wasm.zip",
+      "sha256": "dda51b79279eb65b2d1c645f5549dfc8d0b7d1e97bca07954851a3eb4ffdbb57",
+      "manifest": {
+        "id": "official.voice-search",
+        "name": "Voice Search & Dictation",
+        "version": "1.1.3",
+        "runtime": "frontend",
+        "description": "Search your inbox or dictate emails hands-free using your microphone.",
+        "permissions": [
+          "ui:search_bar",
+          "ui:set_search_query",
+          "ui:compose_actions",
+          "compose:insert_text"
+        ],
+        "frontend": {
+          "entry": "ui/index.js",
+          "slots": [
+            "search_bar_action",
+            "compose_actions"
+          ],
+          "requires_coop_coep": false
+        },
+        "config_schema": [
+          {
+            "key": "language",
+            "type": "select",
+            "options": [
+              "en",
+              "es",
+              "fr",
+              "de"
+            ],
+            "default": "en",
+            "label": "Language"
+          },
+          {
+            "key": "auto_submit",
+            "type": "boolean",
+            "default": true,
+            "label": "Submit search automatically"
           }
         ]
       }
